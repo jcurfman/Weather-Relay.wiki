@@ -7,3 +7,5 @@ These pages will not be kept as up to date as the ReadMe will, but will hopefull
 [Components](https://github.com/jcurfman/Weather-Relay/wiki/Components)
 
 [Useful Links](https://github.com/jcurfman/Weather-Relay.wiki.git)
+
+[Hackster.io Project Homepage](https://www.hackster.io/129087/lora-based-weather-station-a332d9)
