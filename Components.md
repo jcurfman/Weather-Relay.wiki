@@ -22,6 +22,10 @@ The RTC provides reliably accurate time, and much of the backbone of the mesh ne
 
 [This sensor](https://www.adafruit.com/product/992) is being used to track barometric pressure. Additionally, it could be used for temperature readings. It relies upon the I2C bus with the address 0x60. 
 
+## TSL2591 Sensor
+
+[This sensor](https://www.adafruit.com/product/1980) is being used to track luminosity. It can measure both infrared and human visible light, which covers most solar output. It relies upon the I2C bus with the address 0x29.
+
 ## SparkFun Weather Meters
 
 [This set of three](https://www.sparkfun.com/products/8942) sensors tracks wind and rain data. 
