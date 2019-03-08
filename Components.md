@@ -18,6 +18,8 @@ The RTC provides reliably accurate time, and much of the backbone of the mesh ne
 
 [This sensor](https://www.adafruit.com/product/1293) tracks humidity and temperature. It relies upon the I2C bus with the address 0x5C.
 
+Some issues have arisen with regards to the accuracy of this sensor. It is hoped that calibration may remedy these issues. 
+
 ## MPL115A2 Sensor
 
 [This sensor](https://www.adafruit.com/product/992) is being used to track barometric pressure. Additionally, it could be used for temperature readings. It relies upon the I2C bus with the address 0x60. 
@@ -34,11 +36,11 @@ The RTC provides reliably accurate time, and much of the backbone of the mesh ne
 
 The wind vane consists of a resistor network, with up to two resistors being in contact at any given moment based on the direction of the vane. This acts like a voltage divider, and can be read in on an analog pin on the Feather in order to determine the direction. 
 
-Notably, some trouble was had with the voltage dropping over the length of the cable on the sensor. It is believed this has been accounted for the current code, however. The [Wind_Update.ino](https://github.com/jcurfman/Weather-Relay/blob/master/Test%20Sketches/wind_UPDATE.ino) sketch provides an example of the original expected output versus the modified output for the lower voltage. 
+Notably, some trouble was had with the voltage dropping over the length of the cable on the sensor. It is believed this has been partially accounted for in the current code, however. The [Wind_Update.ino](https://github.com/jcurfman/Weather-Relay/blob/master/Test%20Sketches/wind_UPDATE.ino) sketch provides an example of the original expected output versus the modified output for the lower voltage. 
 
 ### Anemometer
 
-This sensor measures wind speed. It is composed simply of a reed switch which closes once every rotation. One switch closure per second corresponds with a wind speed of 1.429 miles per hour. An interrupt has been written in order to properly track this. 
+This sensor measures wind speed. It is composed simply of a reed switch which closes once every rotation. One switch closure per second corresponds with a wind speed of 1.429 miles per hour. An interrupt has been written in order to properly track this, although additional work is required.
 
 ### Rain Gauge
 
