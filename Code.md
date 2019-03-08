@@ -13,3 +13,13 @@ The setup mode currently sends out a request for station ID's, to which each sta
 After acquisition of the required number of station ID's, the hub proceeds to iterate through the stations it has listed, requesting datasets using specific keywords. Currently the only information requested is dummy data, but this will be fleshed out as the stations are constructed and sensors attached. A getValue function was built in order to split the messages upon receipt, and is in used for both the Hub and Receive sketches. The requested data is then added to the specific instance of the station class. 
 
 Currently, the hub also commands the stations to log their data to their microSD storage. This is a temporary measure for development. 
+
+### The Station
+
+A fairly large portion of [the station code](https://github.com/jcurfman/Weather-Relay/blob/master/Feather_LoRa_Receive.ino) is devoted to setting up the radio, sensors and Adalogger Featherwing, as well as a set of global variables. 
+
+The setup portion of the sketch runs through quick checks of the components. If the radio or RTC fail their checks, the sketch will halt. Other sensors will not halt the program, but will be coded to throw an error if queried. Additionally, interrupts are attached and started for both the rain and wind speed sensors. 
+
+The main loop of the sketch updates the RTC time and waits for receipt of a transmission on the LoRa Radio. Upon receipt, the message is split into its constituent parts using the getValue function that was mentioned above. The message is checked for station ID and timestamp- if the timestamp corresponds with a previous transmission, the message is ignored. After this check, if the station ID is not that of the receiving station, the station will rebroadcast the message once. Otherwise, the message is for that specific station. From there, the command contained within the message is read, which determines the action the station takes. For most sensors, that entails simply reading the requested data and transmitting that data back to the hub. 
+
+Several functions have been written for tasks which are repeatedly called, including data transmission, logging, and interrupts.
