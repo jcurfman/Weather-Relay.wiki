@@ -8,9 +8,9 @@ A station class has been implemented in order to make tracking the data for each
 
 Additionally, an RTC is required for the hub. This is used for network timings and duplicate message prevention. This is currently the only additional hub component other than the Feather and its antenna. 
 
-The setup mode currently sends out a request for station ID's, to which each station will only answer once. This allows the hub to build a list of station ID's which it can specifically address later. This mode is likely to see potentially significant revision further into development.
+The setup mode currently sends out a request for station ID's, to which each station will only answer once within a given interval. This allows the hub to build a list of station ID's which it can specifically address later. This mode is likely to see potentially significant revision further into development.
 
-After acquisition of the required number of station ID's, the hub proceeds to iterate through the stations it has listed, requesting datasets using specific keywords. Currently the only information requested is dummy data, but this will be fleshed out as the stations are constructed and sensors attached. A getValue function was built in order to split the messages upon receipt, and is in used for both the Hub and Receive sketches. The requested data is then added to the specific instance of the station class. 
+After acquisition of the required number of station ID's, the hub proceeds to iterate through the stations it has listed, requesting datasets using specific keywords. An array of these keywords is iterated through, and once received the data is sorted into the proper class variable based upon that keyword. A getValue function was built in order to split the messages upon receipt, and is in used for both the Hub and Receive sketches. In order to get around a limitation regarding floats and the implementation of the sprintf function in Arduinos, these variables are multiplied by a given value before transmission and then divided back down by the same value upon receipt by the hub. 
 
 Currently, the hub also commands the stations to log their data to their microSD storage. This is a temporary measure for development. 
 
