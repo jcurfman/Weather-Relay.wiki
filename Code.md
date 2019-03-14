@@ -12,7 +12,7 @@ The setup mode currently sends out a request for station ID's, to which each sta
 
 After acquisition of the required number of station ID's, the hub proceeds to iterate through the stations it has listed, requesting datasets using specific keywords. An array of these keywords is iterated through, and once received the data is sorted into the proper class variable based upon that keyword. A getValue function was built in order to split the messages upon receipt, and is in used for both the Hub and Receive sketches. In order to get around a limitation regarding floats and the implementation of the sprintf function in Arduinos, these variables are multiplied by a given value before transmission and then divided back down by the same value upon receipt by the hub. 
 
-Currently, the hub and station are both programmed to take a 30s pause in operations every five minutes in order for the stations to save their data to the local microSD card. This requires the RTC's on each station and the hub to be in sync. (This should be true regardless, but is a concern to consider.)
+Currently, the hub and station are both programmed to take a 30s pause in operations every five minutes in order for the stations to save their data to the local microSD card. This requires the RTC's on each station and the hub to be in sync. (This should be true regardless, but is a concern to consider.) This pause is done because the microSD card reader and the radio are both on the same SPI bus, and as such cannot operate simultaneously. The radio must therefore be briefly disabled for the SD card write. 
 
 ### The Station
 
